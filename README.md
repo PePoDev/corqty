@@ -33,14 +33,14 @@ Wasmtime and can take several minutes. On Windows, start Docker Desktop first.
 PowerShell:
 
 ```powershell
-./scripts/init-local.ps1
+./docker/init-local.ps1
 docker compose up --build --wait
 ```
 
 Linux/macOS (requires OpenSSL for credential generation):
 
 ```sh
-sh scripts/init-local.sh
+sh docker/init-local.sh
 docker compose up --build --wait
 ```
 
@@ -116,7 +116,7 @@ On memory-constrained hosts, add `-j 2` to Cargo commands. Do not run multiple
 integration-test processes against port 55432 at once: they reset shared test
 data. Shell contract tests require Linux; CI runs them there. For the guarded
 Rust dependency audit, install `cargo-audit` 0.22.2 and run
-`./scripts/audit-rust.ps1` in PowerShell. Its single lockfile-only exception is
+`./.github/audit-rust.ps1` in PowerShell. Its single lockfile-only exception is
 documented in the [security guide](docs/security.md#dependency-audit-scope).
 
 The full smoke suites use a disposable stack with three workers and trusted
@@ -126,8 +126,8 @@ shell enabled. In PowerShell:
 $env:CORQTY_SHELL_EXECUTOR = "enabled"
 $env:CORQTY_WORKER_CAPACITY = "1"
 docker compose --project-name corqty-check up --build --wait --scale worker=3
-./scripts/smoke-foundation.ps1 -ProjectName corqty-check -ExpectedWorkers 3
-./scripts/smoke-automation.ps1
+./tests/smoke-foundation.ps1 -ProjectName corqty-check -ExpectedWorkers 3
+./tests/smoke-automation.ps1
 ```
 
 The foundation suite covers the studio API, execution, live events, shell, and

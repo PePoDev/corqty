@@ -29,7 +29,7 @@ flowchart TB
 | Built-in executors | [mock](../crates/executor-mock/tests), [shell](../crates/executor-shell/tests) | Execution results, cancellation, timeout, process cleanup |
 | Components | [plugin-host tests](../crates/plugin-host/tests) | Exact metadata, bytecode, capabilities, fuel/memory/deadlines |
 | Web | [web source tests](../apps/web/src) | Auth, management views, studio, autosave, input forms, SSE and logs |
-| Live system | [foundation smoke](../scripts/smoke-foundation.ps1), [automation smoke](../scripts/smoke-automation.ps1) | Real HTTP/proxy/database/worker integration |
+| Live system | [foundation smoke](../tests/smoke-foundation.ps1), [automation smoke](../tests/smoke-automation.ps1) | Real HTTP/proxy/database/worker integration |
 
 ## Disposable PostgreSQL
 
@@ -98,12 +98,12 @@ suite exercises trusted shell, so the explicit deployment switch and an
 organization setting must both allow it; the script sets the latter.
 
 ```powershell
-./scripts/init-local.ps1
+./docker/init-local.ps1
 $env:CORQTY_SHELL_EXECUTOR = "enabled"
 $env:CORQTY_WORKER_CAPACITY = "1"
 docker compose --project-name corqty-check up --build --wait --scale worker=3
-./scripts/smoke-foundation.ps1 -ProjectName corqty-check -ExpectedWorkers 3
-./scripts/smoke-automation.ps1
+./tests/smoke-foundation.ps1 -ProjectName corqty-check -ExpectedWorkers 3
+./tests/smoke-automation.ps1
 ```
 
 Use the POSIX initializer when appropriate, then run the `.ps1` scripts through
@@ -129,7 +129,7 @@ pnpm audit --audit-level=low
 cargo install cargo-audit --locked --version 0.22.2
 ```
 
-Then run `./scripts/audit-rust.ps1` from PowerShell. It verifies that the optional
+Then run `./.github/audit-rust.ps1` from PowerShell. It verifies that the optional
 RSA dependency is not compiled on any target before applying the narrow,
 documented lockfile advisory exception. Read [security](security.md#dependency-audit-scope)
 instead of suppressing additional warnings to obtain a green result.

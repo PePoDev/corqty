@@ -64,9 +64,9 @@ jobs:
         run: |
           cargo install cargo-audit --locked --version 0.22.2
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
-          ./scripts/audit-rust.ps1
+          ./.github/audit-rust.ps1
       - name: Generate isolated Compose credentials
-        run: sh scripts/init-local.sh
+        run: sh docker/init-local.sh
       - name: Start fresh Compose stack
         env:
           CORQTY_WORKER_CAPACITY: "1"
@@ -75,8 +75,8 @@ jobs:
       - name: Run Compose smoke test
         shell: pwsh
         run: |
-          ./scripts/smoke-foundation.ps1 -ProjectName corqty-ci -ExpectedWorkers 3
-          ./scripts/smoke-automation.ps1
+          ./tests/smoke-foundation.ps1 -ProjectName corqty-ci -ExpectedWorkers 3
+          ./tests/smoke-automation.ps1
       - name: Remove Compose stack
         if: always()
         run: docker compose --project-name corqty-ci down --volumes

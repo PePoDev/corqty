@@ -25,8 +25,8 @@ that a public SaaS deployment has been provisioned or independently audited.
 ## Verification ledger
 
 - [x] Fresh local Compose stack starts, with three workers for smoke verification.
-- [x] `scripts/smoke-foundation.ps1` passes, including shell, SSE, and runtime component.
-- [x] `scripts/smoke-automation.ps1` passes, including REST/webhook replay and real cron.
+- [x] `tests/smoke-foundation.ps1` passes, including shell, SSE, and runtime component.
+- [x] `tests/smoke-automation.ps1` passes, including REST/webhook replay and real cron.
 - [x] Frontend: 136 tests pass on Node 24 and Node 26; production build and lint pass.
 - [x] Frontend dependency audit is clean at the checked lockfile.
 - [x] Guarded Rust audit passed after TLS/Tokio dependency updates; its sole

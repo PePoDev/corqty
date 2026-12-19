@@ -328,7 +328,7 @@ when a run is created. Input/output limits are enforced by workers. Keep API and
 worker settings aligned. The database truncates logs at a UTF-8 boundary and
 emits exactly one truncation event.
 
-Run `./scripts/smoke-automation.ps1` against a disposable local stack to exercise
+Run `./tests/smoke-automation.ps1` against a disposable local stack to exercise
 token creation/revocation, REST deduplication, signed webhook deduplication,
 secret metadata, and real cron dispatch (up to 75 seconds).
 Its `-ApiBase` default is `http://localhost:8080/api/v1`, and `-WebBase` defaults to
@@ -341,4 +341,4 @@ Implementation references: [automation handlers and dispatcher](../crates/api/sr
 [background loops](../crates/api/src/loops.rs),
 [automation persistence](../crates/persistence/src/automation.rs),
 [schema](../migrations/202611040003_automation.sql), and
-[end-to-end smoke](../scripts/smoke-automation.ps1).
+[end-to-end smoke](../tests/smoke-automation.ps1).

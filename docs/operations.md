@@ -8,8 +8,8 @@ is a production Next.js standalone build.
 ## HTTPS deployment
 
 Use Docker Compose 2.24.4 or newer; the production override uses `!reset` to
-remove local port mappings. Initialize credentials using `scripts/init-local.sh`
-or `scripts/init-local.ps1`, then keep `.env` private. Set `CORQTY_DOMAIN` in that
+remove local port mappings. Initialize credentials using `docker/init-local.sh`
+or `docker/init-local.ps1`, then keep `.env` private. Set `CORQTY_DOMAIN` in that
 file to your actual hostname, without a scheme or path. Point its DNS records
 to the host and permit inbound TCP 80 and 443 for Caddy's HTTPS service and
 certificate issuance. Do not publish database, API, or worker ports externally.

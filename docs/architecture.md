@@ -56,7 +56,8 @@ published port; they poll the database and execute compatible jobs. See
 | [`apps/web`](../apps/web) | Next.js application, client contracts, studio, and frontend tests |
 | [`migrations`](../migrations) | Schema, grants/RLS, database functions, constraints, and system catalog seeds |
 | [`plugins`](../plugins) | Versioned example plugin source, manifest, and precompiled component |
-| [`scripts`](../scripts) | Credential initialization, live smoke suites, and dependency audit guard |
+| [`tests`](../tests) | Live application smoke suites |
+| [Rust audit](../.github/audit-rust.ps1) | CI and local dependency audit guard |
 | [`docker`](../docker) | Dockerfiles, production/test overrides, PostgreSQL bootstrap, and HTTPS edge |
 
 The domain crate expresses rules without HTTP or SQL. Persistence owns database

@@ -32,8 +32,9 @@ corqty/
   plugins/example-wasm/     Sample source, manifest, and component binary
   docker/                   Dockerfiles, bootstrap, test/production overrides
   docker-compose.yml        Main application Compose entry point
-  scripts/                  Initialization, smoke verification, Rust audit
+  tests/                    Live application smoke suites
   docs/                     Maintained Markdown documentation and visual assets
+  .github/audit-rust.ps1     Guarded Rust dependency audit
   .github/workflows/ci.yml   Linux verification pipeline
 ```
 
